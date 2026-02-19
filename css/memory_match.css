@@ -1,0 +1,95 @@
+/* Keep custom CSS minimal; Bulma handles most layout */
+
+/* Board layout */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Center the board nicely */
+#board {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Card button */
+.card-tile {
+    aspect-ratio: 1/1;
+    border-radius: 12px;
+    border: 1px solid #dbdbdb;
+    padding: 0;
+    cursor: pointer;
+
+    /* 3D flip */
+    perspective: 900px;
+    background: transparent;
+}
+
+/* Inner rotator (THIS is what was missing before) */
+.card-inner {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 250ms ease;
+    will-change: transform;
+}
+
+/* When JS adds is-flipped, rotate the inner */
+.card-tile.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Two faces */
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0; /* this fills the parent */
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Start FACE-DOWN:
+   - Back (checkerboard) is visible by default
+   - Front (emoji) is rotated away
+*/
+.card-front {
+    transform: rotateY(180deg);
+    background: white;
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.card-back {
+    /*background: hotpink !important;*/
+    background-image: url("../checkerboard-squares-blue-white.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Hover polish */
+.card-tile:hover {
+    filter: brightness(0.98);
+}
+
+/* Matched cards feel done */
+.card-tile.is-matched {
+    cursor: default;
+}
+
+/* Mobile tweak */
+@media (max-width: 768px) {
+    #board {
+        max-width: 100%;
+    }
+}

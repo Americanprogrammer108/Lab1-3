@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Match</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+    <link rel="stylesheet" href="../css/memory_match.css">
+</head>
+
+<body>
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="memory_match.html"><strong>Memory Match</strong></a>
+
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navMenu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navMenu" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item is-active" href="memory_match.html">Play Game</a>
+            <a class="navbar-item" href="high_scores.html">High Scores</a>
+        </div>
+    </div>
+</nav>
+
+<section class="section">
+    <div class="container">
+        <h1 class="title">Memory Match</h1>
+        <p class="subtitle">Flip two cards at a time. If they match, they stay revealed. Match all pairs to win.</p>
+
+        <div class="columns is-variable is-5">
+            <!-- Status panel -->
+            <div class="column is-4">
+                <div class="card" id="status-panel">
+                    <header class="card-header">
+                        <p class="card-header-title">Game Status</p>
+                    </header>
+
+                    <div class="card-content">
+                        <div class="content">
+                            <p><strong>Moves:</strong> <span id="moves">0</span></p>
+                            <p><strong>Matches:</strong> <span id="matches">0</span> / <span id="total-pairs">8</span></p>
+                            <p><strong>Time:</strong> <span id="stopwatch">00:00</span></p>
+                        </div>
+
+                        <div class="buttons">
+                            <button class="button is-primary is-fullwidth" id="btn-new-game">New Game</button>
+                            <button class="button is-light is-fullwidth" id="btn-reset">Reset (Same Board)</button>
+                        </div>
+
+                        <div id="message" class="notification is-hidden mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Board -->
+            <div class="column is-8">
+                <div class="box">
+                    <div id="board" class="grid-container" aria-label="Memory board"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="has-text-centered mt-5">
+            <p class="is-size-7 has-text-grey">CSCI 3230U — Memory Match</p>
+        </footer>
+    </div>
+</section>
+
+<script src="../js/memory_match.js"></script>
+
+<script>
+    const burger = document.querySelector(".navbar-burger");
+    const menu = document.getElementById("navMenu");
+    if (burger && menu) {
+        burger.addEventListener("click", () => {
+            burger.classList.toggle("is-active");
+            menu.classList.toggle("is-active");
+        });
+    }
+</script>
+</body>
+</html>
